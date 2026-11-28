@@ -5,7 +5,7 @@ on:
     branches:
       - build/v0.5.4.3-clean
     paths:
-      - '.github/workflows/windows-abs-gs-poc.yml'
+      - '.github/workflows/windows-0543-clean.yml'
       - 'src/**'
       - 'tests/**'
       - 'cmake/**'
@@ -113,18 +113,18 @@ jobs:
         run: |
           cmake --install %BUILD_DIR% --prefix dist-lfs-0543
           if errorlevel 1 exit /b 1
-          if not exist dist-abs-gs-poc\\bin\\LichtFeld-Studio.exe exit /b 1
+          if not exist dist-lfs-0543\\LichtFeld-Studio.exe exit /b 1
 
       - name: Create ZIP
         shell: pwsh
         run: |
-          Compress-Archive -Path 'dist-abs-gs-poc\\*' -DestinationPath 'LichtFeld-Studio-0.5.4.3-Windows-x64.zip' -CompressionLevel Optimal
+          Compress-Archive -Path 'dist-lfs-0543\\*' -DestinationPath 'LichtFeld-Studio-0.5.4.3-Windows-x64.zip' -CompressionLevel Optimal
           if (-not (Test-Path 'LichtFeld-Studio-0.5.4.3-Windows-x64.zip')) { throw 'ZIP was not created' }
 
       - name: Upload portable ZIP
         uses: actions/upload-artifact@v6
         with:
-          name: LichtFeld-Studio-AbsGS-PoC-Windows-x64
-          path: LichtFeld-Studio-AbsGS-PoC-Windows-x64.zip
+          name: LichtFeld-Studio-0.5.4.3-Windows-x64
+          path: LichtFeld-Studio-0.5.4.3-Windows-x64.zip
           if-no-files-found: error
           retention-days: 14

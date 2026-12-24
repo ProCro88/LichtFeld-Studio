@@ -71,8 +71,8 @@ jobs:
           if (-not (Test-Path $installer)) {
             Invoke-WebRequest 'https://developer.download.nvidia.com/compute/cuda/12.8.0/local_installers/cuda_12.8.0_571.96_windows.exe' -OutFile $installer
           }
-          Start-Process -FilePath $installer -ArgumentList '-y -s -accepteula -toolkit -override -noDisplayDriver' -Wait
-          if ($LASTEXITCODE -ne 0) { throw 'CUDA Toolkit installation failed' }
+          $process = Start-Process -FilePath $installer -ArgumentList '-y -s -accepteula -toolkit -override -noDisplayDriver' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "CUDA Toolkit installation failed with exit code $($process.ExitCode)" }
           if (-not (Test-Path (Join-Path $env:CUDA_PATH 'bin\\nvcc.exe'))) { throw 'CUDA 12.8 nvcc.exe not found after installation' }
 
       - name: Set CUDA environment
